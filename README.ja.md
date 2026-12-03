@@ -15,7 +15,8 @@
 [English](README.md) | [简体中文](README.zh.md) | [日本語](README.ja.md)
 
 <!-- markdownlint-disable MD013 -->
-[![Test](https://img.shields.io/github/actions/workflow/status/yamanori99/DistSSHKit.jl/CI.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=Test)](https://github.com/yamanori99/DistSSHKit.jl/actions/workflows/CI.yml)
+[![CI (main, dev)](https://img.shields.io/github/actions/workflow/status/yamanori99/DistSSHKit.jl/CI.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI%20(main%2C%20dev))](https://github.com/yamanori99/DistSSHKit.jl/actions/workflows/CI.yml)
+[![General](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fjuliahub.com%2Fdocs%2FGeneral%2FDistSSHKit%2Fstable%2Fpkg.json&query=%24.version&label=General&style=flat-square&color=9558B2)](https://juliahub.com/ui/Packages/General/DistSSHKit)
 [![Codecov](https://img.shields.io/codecov/c/github/yamanori99/DistSSHKit.jl?style=flat-square&logo=codecov&logoColor=white)](https://codecov.io/gh/yamanori99/DistSSHKit.jl)
 [![docs-stable](https://img.shields.io/badge/docs-stable-blue?style=flat-square&logo=gitbook&logoColor=white)](https://yamanori99.github.io/DistSSHKit.jl/stable/)
 [![docs-dev](https://img.shields.io/badge/docs-dev-blue?style=flat-square&logo=gitbook&logoColor=white)](https://yamanori99.github.io/DistSSHKit.jl/dev/)
