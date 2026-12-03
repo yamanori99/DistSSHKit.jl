@@ -397,6 +397,21 @@ julia --project=. -m DistSSHKit qhost:HOST submit go --head-slots 1 distsshkit_d
 へお寄せください。
 貢献の方法は [CONTRIBUTING.md](CONTRIBUTING.md) を参照されたい。
 
+## 発表
+
+<!-- markdownlint-disable MD033 -->
+<p align="center">
+  <a href="docs/src/assets/juliacon2026/distsshkit-juliacon-local-tokyo-2026-poster.pdf">
+    <img
+      src="docs/src/assets/juliacon2026/distsshkit-juliacon-local-tokyo-2026-poster.png"
+      width="400"
+      alt="JuliaCon Local Tokyo 2026 poster">
+  </a>
+</p>
+<!-- markdownlint-enable MD033 -->
+
+[JuliaCon Local Tokyo 2026 ポスター (PDF)](docs/src/assets/juliacon2026/distsshkit-juliacon-local-tokyo-2026-poster.pdf)
+
 ## ライセンス
 
 ソースコードは [MIT](LICENSE) ライセンスである。
