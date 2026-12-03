@@ -158,6 +158,7 @@ makedocs(;
             "Compile bench" => "developers/compile-bench.md",
         ],
         "API" => "api.md",
+        "Talks & posters" => "talks.md",
     ],
     checkdocs = :exports,
 )

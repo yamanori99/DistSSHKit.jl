@@ -412,6 +412,21 @@ julia --project=. -m DistSSHKit qhost:HOST submit go --head-slots 1 distsshkit_d
 中提问和分享想法。
 贡献方式见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
+## 演讲
+
+<!-- markdownlint-disable MD033 -->
+<p align="center">
+  <a href="docs/src/assets/juliacon2026/distsshkit-juliacon-local-tokyo-2026-poster.pdf">
+    <img
+      src="docs/src/assets/juliacon2026/distsshkit-juliacon-local-tokyo-2026-poster.png"
+      width="400"
+      alt="JuliaCon Local Tokyo 2026 poster">
+  </a>
+</p>
+<!-- markdownlint-enable MD033 -->
+
+[JuliaCon Local Tokyo 2026 海报 (PDF)](docs/src/assets/juliacon2026/distsshkit-juliacon-local-tokyo-2026-poster.pdf)
+
 ## 许可证
 
 源代码以 [MIT](LICENSE) 许可证发布。

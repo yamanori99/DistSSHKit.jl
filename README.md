@@ -416,6 +416,21 @@ Ask questions and share ideas in
 [Discussions](https://github.com/yamanori99/DistSSHKit.jl/discussions).
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute.
 
+## Presentations
+
+<!-- markdownlint-disable MD033 -->
+<p align="center">
+  <a href="docs/src/assets/juliacon2026/distsshkit-juliacon-local-tokyo-2026-poster.pdf">
+    <img
+      src="docs/src/assets/juliacon2026/distsshkit-juliacon-local-tokyo-2026-poster.png"
+      width="400"
+      alt="JuliaCon Local Tokyo 2026 poster">
+  </a>
+</p>
+<!-- markdownlint-enable MD033 -->
+
+[JuliaCon Local Tokyo 2026 poster (PDF)](docs/src/assets/juliacon2026/distsshkit-juliacon-local-tokyo-2026-poster.pdf)
+
 ## License
 
 The source code is released under the [MIT](LICENSE) license.
