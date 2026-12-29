@@ -34,3 +34,17 @@ jobs:
           # SSH deploy key so the version tag starts Documentation.yml (`stable`).
           # Docs still push gh-pages with GITHUB_TOKEN (not this key).
           ssh: ${{ secrets.DOCUMENTER_KEY }}
+          # The registration notes and links. TagBot's default also lists every
+          # pull request and issue closed since the previous release.
+          changelog: |
+            ## {{ package }} {{ version }}
+            {% if yanked %}
+
+            :warning: **This release has been yanked from the registry.**
+            {% endif %}
+            {% if custom %}
+
+            {{ custom }}
+            {% endif %}
+
+            All changes: [NEWS.md](https://github.com/yamanori99/DistSSHKit.jl/blob/{{ version }}/NEWS.md){% if previous_release %}, [diff since {{ previous_release }}]({{ compare_url }}){% endif %}

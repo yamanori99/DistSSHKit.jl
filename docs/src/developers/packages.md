@@ -7,9 +7,24 @@ Release in dependency order: a package after everything it depends on.
 Wait until General merges each release before the next. Today that is
 DistSSHRun, then DistSSHQueue, then DistSSHKit.
 
+While a lower package is at `X.Y.0-DEV`, the packages above it take its
+`main` through `[sources]`, with `[compat]` already at `X.Y.0`. For a minor
+of all three:
+
+1. Register DistSSHRun.
+2. Drop the DistSSHRun entry from `[sources]` in DistSSHQueue and
+   DistSSHKit, in the root, `test/`, and `docs/` `Project.toml`. `[compat]`
+   stays.
+3. Register DistSSHQueue. Then drop its entry in DistSSHKit the same way.
+4. Register DistSSHKit.
+
+DistSSHRun's `main` moves to the next `-DEV` after step 2, and
+DistSSHQueue's after step 3. Earlier, Pkg cannot resolve the packages above
+it: `0.3.0-DEV` from `main` is outside `[compat]` `0.2.0`.
+
 | Package | Depends on | Reexports | Installed on its own | Compat files | Ordinary path | Before register |
 | --- | --- | --- | --- | --- | --- | --- |
-| DistSSHRun | — | — | yes | — | `setup`, `go`, `ride`, `drive` | required checks, the PR's Linux E2E, and on a version-cut pull request `Downstream SSH E2E (DistSSHQueue, 1.13)`. Do not register while that job is red; open a DistSSHQueue issue when the cause is DistSSHQueue. Do not wait for E2E weekly. No open `cut-hold` |
+| DistSSHRun | — | — | yes | — | `setup`, `go`, `ride`, `drive` | required checks and the PR's Linux E2E. Do not wait on DistSSHQueue. Do not wait for E2E weekly. No open `cut-hold` |
 | DistSSHQueue | DistSSHRun | — | yes | `Project.toml`, `test/Project.toml` | FIFO enqueue, `serve` | required checks and the PR's Linux E2E. Do not wait for E2E weekly. No open `cut-hold` |
 | DistSSHKit | DistSSHRun, DistSSHQueue | DistSSHRun, DistSSHQueue | yes (main entry) | `Project.toml`, `test/Project.toml`, `docs/Project.toml` | ordinary `~/` roots, default `drive` / `go` / `setup` | `Pkg.test` 1.13 on Ubuntu and macOS; `Registry install (1.13, ubuntu-latest, x64)`; JETLS; Aqua; Documenter; Gitleaks; PR label. WSL2 1.13 is a main push and CI weekly, not the pull request gate. Do not wait on DistSSHRun's E2E |
 

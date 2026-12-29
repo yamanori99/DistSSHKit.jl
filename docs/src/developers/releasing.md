@@ -40,7 +40,8 @@ the change as breaking.
 
 The `breaking` label is about the pull request's behavior, not about the
 version number. A breaking pull request may merge without a version bump.
-Do not cut a patch while that change is still on `main`. The release that
+Do not cut a patch from a branch that holds that change; see
+[Patch branch](@ref). The release that
 includes it raises the minor. While breaking changes wait on `main`, the
 version may be `X.Y.0-DEV`. General does not take a prerelease. Drop
 `-DEV` in the cut. See [Version cut](@ref version-cut) for how CI treats the hyphen.
@@ -175,6 +176,17 @@ A patch never widens compat to the next minor of a package it reexports.
 Dependabot ignores `DistSSH*` so it does not open that pull request.
 Raise our floors by hand.
 
+## Before a minor
+
+Before the version-cut pull request, run the package between two real
+machines over SSH, on the commit the cut starts from. DistSSHRun has
+[steps for that](https://github.com/yamanori99/DistSSHRun.jl/blob/main/testenv/real-host/README.md).
+For DistSSHKit, run a job directly and through the queue, with the
+registered DistSSHRun and DistSSHQueue: this is where the two have to work
+together. A fix found there goes to `main` first, and the run is repeated on the new
+commit. General never replaces a registered version, so nothing can be
+corrected after it.
+
 ## Cutting
 
 Below 1.0, compare the old and new `Project.toml` versions. A higher
@@ -243,11 +255,9 @@ from General.
 1. Register when the checks named for this package on
    [Packages](packages.md) are green. DistSSHRun and DistSSHQueue also
    wait until `cut-hold` is clear. They do not wait for the next E2E
-   weekly. DistSSHKit does not wait on DistSSHRun's E2E. DistSSHRun also
-   waits, on a version-cut pull request, for `Downstream SSH E2E
-   (DistSSHQueue, 1.13)`. Do not register that DistSSHRun version while
-   the job is red. If the cause is DistSSHQueue, open a DistSSHQueue
-   issue.
+   weekly. DistSSHKit does not wait on DistSSHRun's E2E. DistSSHRun does
+   not wait on DistSSHQueue: whether the two work together is checked in
+   DistSSHKit, before its own cut.
 2. Comment on the merge commit, not the pull request body. Write the
    release notes under `Release notes:`. They are often shorter than
    the NEWS section, and they stand on their own. `## X.Y.Z` stays in
@@ -264,7 +274,15 @@ from General.
    A breaking release needs the word `breaking` in those notes. That
    is what General's AutoMerge looks for. The `### Breaking` items in
    NEWS are what those notes describe.
-3. TagBot tags once General has the release.
+3. TagBot tags once General has the release. The GitHub Release holds the
+   notes of step 2 and links to `NEWS.md` and the diff. The `changelog`
+   template in `.github/workflows/TagBot.yml` leaves out TagBot's lists of
+   pull requests and issues.
+4. After a minor `X.Y.0`, open a pull request that sets `version` on `main`
+   to the next minor, `X.(Y+1).0-DEV`. In DistSSHRun, write it with
+   `./.github/version-cut.sh --lockstep-write X.(Y+1).0-DEV`. First check
+   that no package above it takes its `main` through `[sources]`; see
+   [Packages](packages.md).
 
 TagBot uses the SSH deploy key secret `DOCUMENTER_KEY` (a write deploy
 key on this repository) so the `vX.Y.Z` tag starts Docs and `stable`
@@ -292,6 +310,22 @@ Issue. `--verify-tag` fails if the tag is missing. A plain
 
 Repository Settings → Actions → Workflow permissions: Read and write
 (`GITHUB_TOKEN`).
+
+## Patch branch
+
+After `X.Y.0`, `main` carries the next minor. A patch `X.Y.Z` comes from
+the branch `release-X.Y`. Create it from the tag `vX.Y.0` when the first
+patch is needed, not before.
+
+1. Fix on `main` first. Then cherry-pick the fix and its fragment onto
+   `release-X.Y` in a pull request to that branch. Fixes only.
+2. Cut there as in [Cutting](@ref), and register on the merge commit of
+   that branch.
+3. Copy the `## X.Y.Z` section into `NEWS.md` on `main`, under
+   `## Unreleased`, and delete the fragments it came from.
+
+Delete the branch when `X.(Y+1).0` is on General. Older minors get no
+fixes.
 
 ## [Version cut](@id version-cut)
 
